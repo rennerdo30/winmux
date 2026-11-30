@@ -10,9 +10,9 @@
       },
       "Terminal.Emulation": {
         "type": "Direct",
-        "requested": "[0.3.3, )",
-        "resolved": "0.3.3",
-        "contentHash": "rKT+Ccu5knBeGXC5y6FwgSDz5jHoiICYMj+tR7ZTZNafet8kZDZeDxvlkIj/h0uZexcWs2/2KHPJaZYOyZytUQ=="
+        "requested": "[0.4.7, )",
+        "resolved": "0.4.7",
+        "contentHash": "NMTA9BZlTi63xCzjhimL+uS8V5pPXspi6dxAz09OPd/GpSiOiTBwxgla1aW6sv3WeVwFVsL3PVEZqhsLSrz0pQ=="
       }
     }
   }
