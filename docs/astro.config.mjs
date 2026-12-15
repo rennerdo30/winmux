@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightThemeGalaxy from "starlight-theme-galaxy";
-import starlightClientMermaid from "@pasqal-io/starlight-client-mermaid";
+import mermaid from "astro-mermaid";
 
 // https://winmux.renner.dev serves the homepage (../website) at / and this documentation
 // under /docs/. The docs workflow assembles both into one Pages artifact.
@@ -10,13 +10,17 @@ export default defineConfig({
   base: "/docs",
   trailingSlash: "always",
   integrations: [
+    // Must be listed before starlight so astro-mermaid sees ```mermaid fences first.
+    mermaid({
+      autoTheme: true,
+    }),
     starlight({
       title: "WinMux",
       description:
         "A window multiplexer for Windows: tmux-style panes, tabs and session restore for terminals and ordinary applications alike.",
       logo: { src: "./src/assets/winmux.svg" },
       favicon: "/favicon.svg",
-      plugins: [starlightThemeGalaxy(), starlightClientMermaid()],
+      plugins: [starlightThemeGalaxy()],
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/rennerdo30/winmux" },
       ],
@@ -55,7 +59,7 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "architecture" },
             // Mirrored from docs/adr/ by scripts/sync-adrs.mjs before every build.
-            { label: "Decision records", autogenerate: { directory: "adr" } },
+            { label: "Decision records", items: [{ autogenerate: { directory: "adr" } }] },
           ],
         },
       ],
